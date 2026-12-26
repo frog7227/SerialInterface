@@ -1,30 +1,17 @@
 package serialconnection;
+
 import java.util.ArrayList;
 
-import gnu.io.*;
+import com.fazecast.jSerialComm.SerialPort;
+
 public class DiscoverPorts {
-	
-@SuppressWarnings({ "unchecked", "rawtypes" })
-    public static ArrayList listPorts()
-    {
-	ArrayList ports = new ArrayList();
-        java.util.Enumeration<CommPortIdentifier> portEnum = CommPortIdentifier.getPortIdentifiers();
-        while ( portEnum.hasMoreElements() ) 
-        {
-            CommPortIdentifier portIdentifier = portEnum.nextElement();
-            if(getPortTypeName(portIdentifier.getPortType()) == true) ports.add(portIdentifier.getName());
+
+    public static ArrayList<String> listPorts() {
+        ArrayList<String> ports = new ArrayList<>();
+        SerialPort[] commPorts = SerialPort.getCommPorts();
+        for (SerialPort port : commPorts) {
+            ports.add(port.getSystemPortName());
         }
         return ports;
-    }
-    
-    static boolean getPortTypeName (int portType)
-    {
-        switch (portType)
-        {
-            case CommPortIdentifier.PORT_SERIAL:
-                return true;
-            default:
-                return false;
-        }
     }
 }

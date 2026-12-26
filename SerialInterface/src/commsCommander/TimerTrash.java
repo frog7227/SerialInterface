@@ -5,7 +5,7 @@ import java.lang.Thread;
 import guiBlock.GUI;
 public class TimerTrash implements Runnable {
 public static long millis;
-public static boolean stop = false;
+public static volatile boolean stop = false;
 public static int points;
 public static enum opMode {freerun, timeacq, pointacq};
 opMode runMode;
@@ -58,17 +58,17 @@ private static int pointsAcquired = 0;
         	  * mode 2 | opMode.pointacq: time calculates how many points are needed at their delayed execution; parameter is the amount of time in minutes, the number of points is computed from that.
         	  */
         	 case 0:
-        		 millis = (long) (1000*SEC);// store millis for later use
+        		 millis = Math.max(1L, (long) (1000*SEC));// store millis for later use
         		 runMode = opMode.freerun;
         		 points = -1;
         		 break;
         	 case 1:
-        		 millis = (long) (1000*SEC);// store millis for later use
+        		 millis = Math.max(1L, (long) (1000*SEC));// store millis for later use
         		 runMode = opMode.timeacq;
         		 points =(int) parameter;
         		 break;
         	 case 2:
-        		 millis = (long) (1000*SEC);// store millis for later use
+        		 millis = Math.max(1L, (long) (1000*SEC));// store millis for later use
         		 runMode = opMode.pointacq;
         		 points = (int) Math.round(((60*parameter)/SEC));
         		// System.out.println(points);
